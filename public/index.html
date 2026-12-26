@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taiyari placement agent</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Roz ke DSA sawaal, revision, CS topic aur placement ka plan.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#cf1f2a">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#5f0d14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Khand:wght@500;600;700&display=swap">
+<style>
+/* An Indian tear-off wall calendar: red wall, white sheet, blue numerals, red Sundays, a rubber stamp when the day is done. */
+@font-face{font-family:'Khand fallback';src:local('Roboto Bold'),local('Roboto-Bold'),local('Arial Bold'),local('Arial-BoldMT'),local('Helvetica Neue Bold'),local('Liberation Sans Bold'),local('Roboto'),local('Arial');font-weight:400 700;size-adjust:76%;ascent-override:118%;descent-override:42%}
+:root{color-scheme:light dark;
+--paper:light-dark(#fff,#171922);--wall:light-dark(#cf1f2a,#5f0d14);--bind:light-dark(#1c2c8f,#33439f);--under:light-dark(#e3e6f3,#252a3d);
+--ink:light-dark(#14162b,#eceefa);--dim:light-dark(#555a77,#a8adc8);--blue:light-dark(#1d2f9c,#aab8ff);--red:light-dark(#c2131e,#ff7f7b);
+--line:light-dark(#ccd1e6,#363c57);--tint:light-dark(#eef0fb,#222638);--sun:light-dark(#ffd23d,#d9a915);--fill:light-dark(#1d2f9c,#4c61d6);
+--c1:light-dark(#2b47c9,#6b83f2);--c2:light-dark(#0f8f7e,#1aa58f);--c3:light-dark(#e0a100,#bb8300);--c4:light-dark(#8a4fc9,#b07af0);--c5:light-dark(#d3202b,#e6484f);
+--num:Khand,'Khand fallback','Arial Narrow',sans-serif;--txt:Hind,'Noto Sans Devanagari',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--txt);overflow-x:clip;padding-bottom:76px;-webkit-text-size-adjust:100%}
+h1,h2,h3,.num{font-family:var(--num);line-height:1.05;margin:0;text-wrap:balance}h2{font-size:28px;font-weight:600;color:var(--blue)}h3{font-size:21px;font-weight:600}
+p{margin:0}a{color:var(--blue)}ul,ol{margin:0;padding:0;list-style:none}button,input,select,textarea{font:inherit;color:inherit}
+.in{max-width:1120px;margin:0 auto;padding-inline:16px}.dim{color:var(--dim)}.sm{font-size:14px}.b{font-weight:600}[hidden]{display:none!important}
+.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--blue);border-radius:6px;background:none;color:var(--blue);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center;line-height:1.2}
+.btn.go{background:var(--fill);border-color:var(--fill);color:#fff}.btn:disabled{opacity:.55;cursor:default}.btn.tx{border-color:transparent;padding-inline:4px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);font-size:16px}
+textarea{resize:vertical;line-height:1.45}label{display:block;font-weight:600;font-size:15px}label>input,label>select,label>textarea{font-weight:400;margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--wall);color:#fff}.top .in{display:flex;align-items:center;gap:12px;min-height:56px}
+.brand{font:700 28px/1 var(--num);letter-spacing:.01em}.brand small{font:500 14px var(--txt);opacity:.92;margin-left:8px}
+.lv{margin-left:auto;min-height:36px;padding:4px 13px;border:1.5px solid rgba(255,255,255,.8);border-radius:18px;background:none;color:#fff;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.lv i{width:10px;height:10px;border-radius:50%;border:2px solid #fff}.lv.on i{background:var(--sun);border-color:var(--sun)}.lv:not([hidden])+.gear{margin-left:0}
+.gear{margin-left:auto;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;border-radius:6px}
+nav{position:fixed;inset:auto 0 0;z-index:20;background:var(--paper);border-top:2px solid var(--bind);display:flex;padding-inline:4px}
+nav button{flex:1 1 auto;border:0;background:none;min-height:62px;padding:7px 3px 6px;font:600 14px/1 var(--num);color:var(--dim);display:grid;justify-items:center;gap:4px;cursor:pointer;letter-spacing:.01em}
+nav button[aria-current=page]{color:var(--red);box-shadow:inset 0 4px 0 var(--red)}svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.save{background:var(--sun);color:#14162b;font-weight:600;font-size:15px}.save .in{padding-block:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.save .btn{color:#14162b;border-color:#14162b;min-height:36px;padding:4px 12px}
+@media(min-width:900px){body{padding-bottom:0}nav{position:static;background:none;border:0;gap:4px;margin-left:24px;padding:0}nav button{flex:none;color:#fff;min-height:44px;padding:0 14px;font-size:19px;display:flex;align-items:center;border-radius:6px}nav button svg{display:none}nav button[aria-current=page]{color:#fff;box-shadow:inset 0 -4px 0 var(--sun);border-radius:0}}
+</style>
+<header class="top"><div class="in"><span class="brand">Taiyari</span><nav id="nav" aria-label="Sections"></nav><button class="lv" id="lv" data-a="live" hidden><i></i><span></span></button><button class="gear" data-a="settings" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></div></header>
+<div class="save" id="banner" role="status" hidden></div>
+
+<main>
+<style>
+.hero{background:var(--wall);color:#fff;padding:2px 0 18px}.hero .in{display:grid;gap:24px}
+.pad{position:relative;padding-top:16px}.pad::before{content:"";position:absolute;inset:0 0 auto;height:28px;background:var(--bind);border-radius:6px 6px 0 0}
+.pad i{position:absolute;top:7px;width:14px;height:14px;border-radius:50%;background:var(--wall);z-index:1}.pad i:nth-of-type(1){left:22%}.pad i:nth-of-type(2){right:22%}
+.sheet{position:relative;background:var(--paper);color:var(--ink);margin-top:12px;padding:12px 16px 0;box-shadow:0 4px 0 var(--under),0 5px 0 var(--line),0 9px 0 var(--under),0 10px 0 var(--line);overflow:hidden}
+.mon{display:flex;align-items:center;font:600 24px/1 var(--num);color:var(--red)}.mon span{flex:1}.mon button{width:44px;height:44px;border:0;background:none;color:var(--blue);cursor:pointer;display:grid;place-items:center;border-radius:6px}
+.day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:0 0 10px}
+.big{font:700 clamp(140px,42vw,220px)/.74 var(--num);color:var(--blue);letter-spacing:-.03em;padding-top:.09em}.sundate .big,.sundate .wd{color:var(--red)}
+.wd{font:600 32px/1 var(--num)}.cnt{font:700 40px/1 var(--num);color:var(--blue);margin-top:14px;font-variant-numeric:tabular-nums}.cnt small{font-size:22px;color:var(--dim);font-weight:600}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--line);margin-inline:-16px}.foot div{padding:9px 8px 11px;text-align:center;font-size:14px;line-height:1.25;color:var(--dim)}.foot div+div{border-left:1.5px solid var(--line)}.foot b{display:block;font:700 24px/1 var(--num);color:var(--ink)}
+.stamp{position:absolute;right:14px;top:112px;transform:rotate(-13deg);border:4px double var(--red);color:var(--red);font:700 34px/1 var(--num);padding:7px 14px 5px;border-radius:6px;background:color-mix(in srgb,var(--paper) 82%,transparent);animation:st .28s ease-out}@keyframes st{from{transform:rotate(-13deg) scale(1.7);opacity:0}}
+.say{align-self:center}.say h1{font-size:clamp(34px,8.6vw,54px);font-weight:700}.say p{margin-top:8px;font-size:17px;max-width:46ch}
+.ask{display:flex;margin-top:14px;background:var(--paper);border-radius:8px;overflow:hidden;color:var(--ink)}.ask input{border:0;min-height:54px;padding-inline:16px;border-radius:0}.ask input:focus-visible{outline-offset:-4px}
+.ask button{flex:none;width:54px;border:0;background:var(--fill);color:#fff;display:grid;place-items:center;cursor:pointer}.ask button.mic{background:none;color:var(--blue);width:44px}.ask button.on{color:var(--red)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;min-height:40px;padding:6px 14px;border:1.5px solid currentColor;border-radius:20px;background:none;color:inherit;font-weight:500;font-size:15px;cursor:pointer;white-space:nowrap}.chips button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.two{display:grid;gap:0 48px}.blk{padding-block:26px 6px}.blk>header{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}.blk>header .sm{margin-left:auto;text-align:right}
+@media(min-width:900px){.hero{padding:10px 0 44px}.hero .in{grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:56px}.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.big{font-size:220px}}
+</style>
+<section class="view" id="v-aaj" aria-label="Aaj">
+<div class="hero"><div class="in"><div class="pad"><i></i><i></i><div class="sheet" id="sheet"><div class="mon"><span>&nbsp;</span></div><div class="day"><div class="big">&nbsp;</div></div></div></div>
+<div class="say"><h1 id="say">Plan khul raha hai</h1><p id="sub"></p>
+<form class="ask" data-f="ask"><input id="askbox" autocomplete="off" aria-label="Agent se bolo" placeholder="Bolo: kal exam hai, plan badlo"><button type="button" class="mic" data-a="mic" data-to="askbox" aria-label="Bol kar likho" hidden><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><button aria-label="Bhejo"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+<div class="chips" id="chips"></div></div></div></div>
+<div class="in two"><div id="aL"></div><div id="aR"></div></div>
+</section>
+
+<style>
+.qs{border-top:1.5px solid var(--line)}.q{border-bottom:1.5px solid var(--line);display:grid;grid-template-columns:48px minmax(0,1fr) 44px;align-items:center}
+.mk{width:44px;height:56px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0;color:#fff}.mk span{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--blue);display:grid;place-items:center}.mk svg{width:16px;height:16px;stroke-width:3.4}
+.ok .mk span{background:var(--fill);border-color:var(--fill)}.hint .mk span{background:linear-gradient(90deg,var(--fill) 50%,transparent 50%)}.fail .mk span{border-color:var(--red);color:var(--red)}.old .mk span{background:var(--dim);border-color:var(--dim)}
+.qb{padding-block:10px}.qb a,.qb strong{color:var(--ink);font-weight:600;font-size:17px;line-height:1.3;text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:2px}.meta{display:block;font-size:14px;color:var(--dim);line-height:1.35;margin-top:2px}.H{color:var(--red);font-weight:600}.E{color:var(--blue);font-weight:600}
+.ch{width:44px;height:56px;border:0;background:none;color:var(--dim);cursor:pointer;display:grid;place-items:center}.ch svg{transition:transform .15s}[aria-expanded=true]>svg.i{transform:rotate(180deg)}
+.qx{grid-column:1/-1;padding:4px 0 18px;display:grid;gap:12px}.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.res .btn{padding-inline:4px;font-size:15px}.res .btn[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.tips{display:grid;gap:7px;background:var(--tint);padding:12px 14px;border-radius:6px;font-size:15px}.tips b{color:var(--blue)}.hout{white-space:normal;font-size:15px}
+.rv{grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding-block:8px}.rv .qb{padding-block:2px}.rv .btn{padding-inline:12px;font-size:15px}
+.card{border-top:1.5px solid var(--line);padding-top:12px;display:grid;gap:10px}.ans{background:var(--tint);border-radius:6px;padding:12px 14px;font-size:15px}
+.tt li{display:grid;grid-template-columns:62px 12px minmax(0,1fr) 44px;gap:10px;align-items:center;border-top:1.5px solid var(--line);min-height:52px}.tt time{font:600 20px/1 var(--num);font-variant-numeric:tabular-nums}.tt .sw{width:12px;height:30px;border-radius:2px}.tt .done{color:var(--dim)}.tt .done .nm{text-decoration:line-through}.tt .gone{color:var(--dim)}.tt .gone .sw{opacity:.45}
+.ck{appearance:none;width:26px;height:26px;border:2.5px solid var(--blue);border-radius:5px;margin:0;cursor:pointer;display:grid;place-items:center;flex:none;background:var(--paper)}.ck:checked{background:var(--fill);border-color:var(--fill)}.ck:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.hit{display:grid;place-items:center;width:44px;height:48px;cursor:pointer}
+.ts li{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;border-top:1.5px solid var(--line);min-height:52px;padding-block:4px}.ts .dn{color:var(--dim);text-decoration:line-through}.x{width:44px;height:44px;border:0;background:none;color:var(--dim);cursor:pointer;display:grid;place-items:center}
+.lvl li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;border-top:1.5px solid var(--line);padding-block:10px}
+.addt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding-top:12px;border-top:1.5px solid var(--line)}.addt select{grid-column:1/-1}
+.ev li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;border-top:1.5px solid var(--line);padding-block:10px;align-items:start}.ev .dt{font:700 28px/.95 var(--num);color:var(--red);text-align:center}.ev .dt small{display:block;font:600 14px/1.2 var(--num);color:var(--dim)}
+</style>
+
+<style>
+.band{background:var(--wall);color:#fff;padding:14px 0 26px}.band h1{font-size:clamp(38px,10vw,60px);font-weight:700}.band p{margin-top:6px;font-size:17px;max-width:60ch}.band .chips{padding-top:16px}.band .chips button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--wall)}:root[data-theme=dark] .band .chips button[aria-pressed=true]{color:#5f0d14}
+.months{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;scrollbar-width:thin}.month{flex:0 0 min(100%,360px);scroll-snap-align:start}.month h3{background:var(--wall);color:#fff;padding:9px 12px 6px;display:flex;justify-content:space-between;font-size:24px}.month h3 span{font-size:18px;opacity:.95}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1.5px solid var(--line)}.cal>*{border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}.cal span{font:600 15px/1 var(--num);text-align:center;padding:7px 0 5px;color:var(--dim)}.cal span:first-child{color:var(--red)}
+.cal button{border-width:0 1.5px 1.5px 0;border-color:var(--line);background:none;min-height:54px;padding:5px 0 3px;cursor:pointer;display:grid;justify-items:center;align-content:space-between;position:relative;line-height:1}.cal b{font:700 23px/1 var(--num);color:var(--blue)}.cal .s b{color:var(--red)}.cal em{font:500 13px/1.1 var(--txt);color:var(--dim);font-style:normal}.cal .got em{background:var(--fill);color:#fff;border-radius:8px;padding:1px 7px;font-weight:600}.cal .ex{background:color-mix(in srgb,var(--sun) 34%,var(--paper))}.cal .of b{text-decoration:line-through;opacity:.6}.cal .now{box-shadow:inset 0 0 0 3px var(--red)}.cal .dot::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--red)}.cal .out{visibility:hidden}
+.mev{font-size:15px;padding-top:8px;display:grid;gap:4px}.mev li{display:grid;grid-template-columns:30px minmax(0,1fr)}.mev b{color:var(--red);font:700 19px/1.2 var(--num)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--dim);margin-block:4px 12px}.key i,.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ph{border-top:1.5px solid var(--line);padding-block:12px 14px}.ph header{display:flex;gap:10px;align-items:baseline;justify-content:space-between}.stack{display:flex;gap:2px;height:24px;margin-top:8px}.stack div{border-radius:2px}.lg{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:14px;margin-top:8px}
+.pj{border-top:1.5px solid var(--line);padding-block:14px;display:grid;gap:8px}.pj header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pj .st{font-weight:600}.rd{display:grid;gap:0}.rd label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400;font-size:16px;cursor:pointer}
+@media(min-width:900px){.rd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-plan" aria-label="Plan" hidden><div class="band"><div class="in"><h1 id="planH">7 mahine</h1><p id="planP"></p></div></div><div class="in" id="planB"></div></section>
+
+<style>
+.pace{position:relative}.pace svg{display:block;width:100%;height:220px;touch-action:pan-y}.pace text{font:500 13px var(--txt);fill:var(--dim)}.pace .lab{font-weight:600;fill:var(--ink)}
+.tipb{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:6px;padding:6px 10px;font-size:14px;line-height:1.35;white-space:nowrap;z-index:3}
+.step{display:grid;grid-template-columns:42px minmax(0,1fr) 34px;gap:10px;align-items:center;min-height:34px;font-size:15px}.step div{height:18px;background:var(--tint);border-radius:2px}.step i{display:block;height:100%;background:var(--c1);border-radius:0 4px 4px 0}.step b{font:700 20px/1 var(--num);text-align:right}
+.pt{width:100%;border:0;border-top:1.5px solid var(--line);background:none;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:10px 0 12px;cursor:pointer;min-height:56px}.pt .nm{font-weight:600;font-size:17px;line-height:1.25}.pt .ct{font:700 21px/1.1 var(--num);color:var(--blue);font-variant-numeric:tabular-nums}.pt .bar{grid-column:1/-1;height:8px;background:var(--tint);border-radius:4px;overflow:hidden;margin-top:3px}.pt .bar i{display:block;height:100%;background:var(--fill);border-radius:4px}
+.how li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;border-top:1.5px solid var(--line);padding-block:9px}.how b{color:var(--blue)}
+.tp{border-top:1.5px solid var(--line);padding-block:10px;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start}.tp summary{cursor:pointer;font-weight:600;min-height:30px}.tp .ans{margin-top:8px}
+</style>
+<section class="view" id="v-dsa" aria-label="DSA" hidden><div class="band"><div class="in"><h1 id="dsaH"></h1><p id="dsaP"></p><div class="chips" id="dsaSeg" role="group" aria-label="Kya dekhna hai"></div></div></div><div class="in" id="dsaB"></div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{font:600 16px/1.2 var(--num);text-align:right;color:var(--dim);padding:6px 0 6px 10px}td{border-top:1.5px solid var(--line);padding:10px 0 10px 10px;text-align:right}th:first-child,td:first-child{text-align:left;padding-left:0;font-weight:600}tr.me td{background:color-mix(in srgb,var(--sun) 30%,var(--paper))}tr.me td:first-child{padding-left:8px}tr.me td:last-child{padding-right:8px}
+.co{border-top:1.5px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:center}.co.on{background:color-mix(in srgb,var(--sun) 22%,var(--paper));margin-inline:-8px;padding-inline:8px}.co .qb strong{font-size:18px}.star{width:44px;height:52px;border:0;background:none;cursor:pointer;color:var(--blue);display:grid;place-items:center}.star[aria-pressed=true] svg{fill:var(--fill);stroke:var(--fill)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}.kv dt{color:var(--dim)}.kv dd{margin:0}
+.hk{border-top:1.5px solid var(--line);display:grid;grid-template-columns:58px minmax(0,1fr) 44px;gap:0 14px;align-items:start;padding-block:12px}.hk .dt{font:700 30px/.95 var(--num);color:var(--red);text-align:center;padding-top:3px}.hk .dt small{display:block;font:600 14px/1.2 var(--num);color:var(--dim)}.hk .qx{padding:10px 0 4px}.hk h3{line-height:1.12}.vd{display:inline-block;font-weight:600}.vd.go{color:var(--blue)}.vd.skip{color:var(--red)}
+.pill{display:inline-block;border-radius:4px;background:var(--sun);color:#14162b;font-weight:600;font-size:14px;padding:1px 8px;vertical-align:2px}
+</style>
+<section class="view" id="v-comp" aria-label="Companies" hidden><div class="band"><div class="in"><h1>Companies</h1><p id="compP"></p></div></div><div class="in" id="compB"></div></section>
+<section class="view" id="v-hack" aria-label="Hackathons" hidden><div class="band"><div class="in"><h1>Hackathons</h1><p id="hackP"></p></div></div><div class="in" id="hackB"></div></section>
+
+<style>
+.chat{max-width:760px;padding-block:14px 90px;display:grid;gap:14px}.msg{max-width:92%;overflow-wrap:anywhere}.msg.u{justify-self:end;background:var(--fill);color:#fff;padding:9px 14px;border-radius:12px 12px 3px 12px;white-space:pre-wrap}.msg.a{justify-self:start;display:grid;gap:9px}.msg ul,.msg ol{padding-left:22px;list-style:disc;display:grid;gap:4px}.msg ol{list-style:decimal}.msg pre{overflow-x:auto;background:var(--tint);padding:12px;border-radius:6px;font-size:14px;margin:0}.msg code{font-size:.92em}
+.act{font-size:14px;color:var(--dim);display:flex;gap:8px;align-items:center}.act svg{width:17px;height:17px;color:var(--c2)}.mail{border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:8px}.mail pre{white-space:pre-wrap;font:inherit;background:none;padding:0}
+.bar2{position:fixed;inset:auto 0 64px;background:var(--paper);border-top:1.5px solid var(--line);z-index:15}.bar2 .in{max-width:792px;padding-block:8px}.bar2 .ask{margin:0;border:1.5px solid var(--line)}.bar2 textarea{border:0;resize:none;min-height:52px;height:52px;padding:14px;border-radius:0}
+@media(min-width:900px){.bar2{bottom:0}}
+</style>
+<section class="view" id="v-agent" aria-label="Agent" hidden><div class="band"><div class="in"><h1>Agent</h1><p id="agP">Hindi, English ya Hinglish: jaise bolo, waise jawab.</p><div class="chips" id="agChips"></div></div></div><div class="in"><div class="chat" id="chat" aria-live="polite"></div></div>
+<div class="bar2"><div class="in"><form class="ask" data-f="chat"><textarea id="chatbox" rows="1" aria-label="Message" placeholder="Kya karna hai?"></textarea><button type="button" class="mic" data-a="mic" data-to="chatbox" aria-label="Bol kar likho" hidden><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><button id="sendb" aria-label="Bhejo"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div></div></section>
+</main>
+
+<style>
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(620px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:12px 12px 0 0}dialog::backdrop{background:rgba(10,12,30,.55)}.dh{position:sticky;top:0;background:var(--wall);color:#fff;display:flex;align-items:center;padding:8px 8px 6px 18px;z-index:2}.dh h2{color:#fff;flex:1}.dh .x{color:#fff}.db{padding:16px 18px 26px;display:grid;gap:16px}.db .qs{margin-top:4px}
+#toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;display:flex;gap:14px;align-items:center;z-index:60;width:max-content;max-width:calc(100% - 32px);font-size:15px}#toast button{border:0;background:none;color:light-dark(#ffd23d,#1d2f9c);font-weight:700;cursor:pointer;min-height:32px;text-decoration:underline}
+@media(min-width:900px){dialog{margin:auto;border-radius:12px}#toast{bottom:28px}}
+</style>
+<dialog id="dlg"><div class="dh"><h2 id="dlgT"></h2><button class="x" data-a="close" aria-label="Band karo"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="db" id="dlgB"></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="shim.js"></script>
+<script src="engine.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

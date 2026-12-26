@@ -1,0 +1,213 @@
+{
+ "feed/hackathons": {
+  "at": "2026-12-24",
+  "items": {
+   "nest3": {
+    "t": "NEST 3.0",
+    "org": "Novartis",
+    "u": "https://hack2skill.com/event/nest3/",
+    "close": "2027-01-24",
+    "pr": "₹10 lakh",
+    "who": "Pre-final aur final year students, India",
+    "team": "1 se 4 students. Build stage se ek faculty mentor zaroori",
+    "need": "Har problem statement ke liye 5-slide abstract. Top 150 teams prototype banati hain",
+    "gets": "Finalists ko pre-placement interview ka mauka, Hyderabad finale ka travel aur stay",
+    "dates": "24 Jan, 11:59 pm tak register. Uske baad abstract 31 Jan tak. Build 15 Feb se 14 Mar. Finale 19/20 May",
+    "more": [
+     {
+      "d": "2027-01-31",
+      "t": "5-slide abstract"
+     }
+    ],
+    "act": "Register",
+    "src": "Hack2Skill"
+   },
+   "nebius": {
+    "t": "Nebius AI Builder Hackathon",
+    "org": "Nebius",
+    "u": "https://nebiusaibuilderhackathon.devpost.com/",
+    "close": "2027-03-11",
+    "pr": "$50,000",
+    "who": "India eligible, students bhi",
+    "team": "Akele ya team",
+    "tr": [
+     "Grand prize $20,000",
+     "2nd $15,000",
+     "3rd $10,000",
+     "Best use of NVIDIA",
+     "Best use of Tavily",
+     "Best use of Composio"
+    ],
+    "need": "AI app ya agent jo Nebius Token Factory ya AI Cloud par chale. Purana project update karna allowed hai. Public repo, 3 min tak ka video",
+    "gets": "Builder Program join karne par $25 Token Factory credits",
+    "dates": "18 Dec se 11 Mar. Asli cutoff 12 Mar, 1:30 am IST",
+    "src": "Devpost"
+   },
+   "twilio": {
+    "t": "Twilio Voice AI Hackathon",
+    "org": "Twilio",
+    "u": "https://twilio.devpost.com/",
+    "close": "2027-01-25",
+    "pr": "$30,000",
+    "who": "18+, lagbhag har desh. Rules mein India check karo",
+    "tr": [
+     "The Voice AI Agent: phone par asli kaam kare",
+     "The Voice-First NPC: character jo caller se baat kare"
+    ],
+    "need": "Live phone call par chalne wala voice agent, apne LLM ke saath. Public repo, 3 min se chhota video, judges ke liye phone number",
+    "gets": "Har track mein $7,500 aur $3,000. 6 teams ko $1,500",
+    "dates": "1 Dec se 25 Jan. Asli cutoff 26 Jan, 6:30 am IST",
+    "src": "Devpost"
+   },
+   "pico": {
+    "t": "Build with AI: PICO Space Program",
+    "org": "XR Bootcamp",
+    "u": "https://pico-space-program.devpost.com/",
+    "close": "2027-02-01",
+    "pr": "$66,000",
+    "tr": [
+     "AR/VR",
+     "Machine learning",
+     "Web"
+    ],
+    "dates": "18 Nov se 1 Feb",
+    "src": "Devpost"
+   },
+   "cognizant": {
+    "t": "Open Agentic Web Challenge",
+    "org": "Cognizant",
+    "u": "https://cognizant-agenticweb.devpost.com/",
+    "close": "2027-01-11",
+    "pr": "$10,000",
+    "who": "18+, lagbhag har desh",
+    "need": "Browser mein chalne wali agentic website, open agentic web spec ke hisaab se. 2 min se chhota video, apni awaaz mein",
+    "dates": "11 Jan, 9:30 pm IST tak",
+    "src": "Devpost"
+   },
+   "cloud9": {
+    "t": "Cloud9 x JetBrains: Sky's the Limit",
+    "org": "Cloud9",
+    "u": "https://cloud9.devpost.com/",
+    "close": "2027-01-12",
+    "pr": "$25,000",
+    "tr": [
+     "Gaming",
+     "Databases",
+     "Machine learning"
+    ],
+    "dates": "17 Nov se 12 Jan",
+    "src": "Devpost"
+   },
+   "hacknovate8": {
+    "t": "HACKNOVATE 8.0",
+    "org": "ABESIT, Ghaziabad",
+    "u": "https://hack2skill.com/event/hacknovate8",
+    "close": "2027-01-20",
+    "pr": "Free entry",
+    "who": "Kisi bhi college ke students, professionals bhi",
+    "need": "Project ya PPT upload",
+    "dates": "20 Nov se 20 Jan. Hybrid",
+    "src": "Hack2Skill"
+   },
+   "hackcity": {
+    "t": "HACK CITY",
+    "org": "Your Developers",
+    "u": "https://hack2skill.com/event/hackcity/",
+    "close": "2027-01-10",
+    "pr": "₹25,000",
+    "who": "College students",
+    "team": "1 se 3",
+    "tr": [
+     "AI NPC interaction system",
+     "Dynamic mission generator",
+     "Wanted level simulator",
+     "Open innovation"
+    ],
+    "dates": "10 Jan tak PPT, project 16 aur 17 Jan",
+    "src": "Hack2Skill"
+   },
+   "agentic": {
+    "t": "Agentic Architect Accelerator, India",
+    "org": "Google Cloud",
+    "u": "https://hack2skill.com/event/agentic-architect-accelerator-in/",
+    "close": "2027-01-31",
+    "pr": "$200 ka exam voucher",
+    "who": "Working professionals, kam se kam 2 saal ka experience",
+    "src": "Hack2Skill"
+   },
+   "hackwithinfy": {
+    "t": "HackWithInfy",
+    "org": "Infosys",
+    "u": "https://www.talentd.in/articles/hackwithinfy",
+    "exp": true,
+    "mo": "2027-02",
+    "pr": "Interview ka raasta",
+    "who": "Sirf pre-final year. 2027 edition 2028 batch ke liye expected",
+    "dates": "2025 aur 2026 dono mein 6 Feb ko khula tha. Register placement officer ke through",
+    "src": "Pichhle do edition"
+   },
+   "createch": {
+    "t": "L&T CreaTech",
+    "org": "Larsen & Toubro",
+    "u": "https://hirastra.com/hackathons",
+    "exp": true,
+    "mo": "2027-02",
+    "pr": "Pre-placement interview",
+    "who": "2nd aur 3rd year, chune hue colleges, koi backlog nahi",
+    "team": "Same college ki team",
+    "dates": "Aam taur par January se March ke beech",
+    "src": "Pichhla edition"
+   },
+   "gshack": {
+    "t": "Goldman Sachs India Hackathon",
+    "org": "Goldman Sachs",
+    "u": "https://hirastra.com/hackathons",
+    "exp": true,
+    "mo": "2027-04",
+    "pr": "Pre-placement interview",
+    "who": "List mein diye 86 colleges. Akele, HackerRank profile ke saath",
+    "dates": "2026 mein last date 28 April thi",
+    "src": "Pichhla edition"
+   },
+   "hackon": {
+    "t": "HackOn with Amazon",
+    "org": "Amazon",
+    "u": "https://hirastra.com/hackathons",
+    "exp": true,
+    "mo": "2027-05",
+    "pr": "Pre-placement interview",
+    "who": "2026 mein final year batch, chune hue colleges, CGPA 6.5+",
+    "dates": "Aam taur par May ya June",
+    "src": "Pichhla edition"
+   },
+   "grid": {
+    "t": "Flipkart GRiD 9.0",
+    "org": "Flipkart",
+    "u": "https://hirastra.com/hackathons",
+    "exp": true,
+    "mo": "2027-06",
+    "pr": "Pre-placement interview, internship",
+    "who": "India ke kisi bhi engineering college ke students. Akele register",
+    "tr": [
+     "Software development",
+     "AI engineering",
+     "Data science"
+    ],
+    "dates": "2026 mein 19 June ko khula, July ke pehle do hafte mein band",
+    "src": "Pichhla edition"
+   },
+   "adobe": {
+    "t": "Adobe University Hackathon",
+    "org": "Adobe",
+    "u": "https://hirastra.com/hackathons",
+    "exp": true,
+    "mo": "2027-07",
+    "pr": "Pre-placement interview",
+    "who": "B.Tech ki sab branches, kisi bhi saal ke",
+    "team": "Same college ke 2 ya 3 log",
+    "dates": "2026 mein July mein khula, 8 August ko band",
+    "src": "Pichhla edition"
+   }
+  }
+ }
+}
