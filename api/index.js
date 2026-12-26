@@ -66,7 +66,10 @@ async function route(req, res) {
     if (!same(sha(m[2]), CFG.FEED)) throw err(404, 'none');
     if (m[1] === 'health') { const [lc, dev, w] = await Promise.all([C.leetcode('leetcode'), C.devpost().then(x => x ? x.items.length : 0).catch(e => 'fail ' + e.name), S.latest('taiyari/health.json').then(async c => { const n = { n: ((c && c.data.n) || 0) + 1 }; await S.write('taiyari/health.json', n, c ? c.etag : undefined); delete S.mem['taiyari/health.json']; const b = await S.latest('taiyari/health.json'); return b.data.n === n.n ? 'ok' : 'stale'; }).catch(e => 'fail ' + e.name + ' ' + String(e.message).slice(0, 120))]); return { store: w, leetcode: lc.err || 'ok ' + lc.total, devpost: dev, set: claimed(await secret()), seed: sha(process.env.TAIYARI_SEED || '').slice(0, 12), today: C.today() }; }
     if (!claimed(await secret())) return { text: `Taiyari abhi set nahi hua. Setup link se password banao.\n${home}` };
-    const r = await sync(false, true); return { text: C.brief(r.state.docs, home) };
+    const q = u.searchParams;
+    if (q.has('add')) { const x = C.hack(q.get('add')); if (!x) throw err(400, 'bad'); let ok = false; await S.mutate(d => (ok = C.addHack(d.docs, x)), { must: true }); return { added: ok }; }
+    if (q.has('checked')) { await S.mutate(d => { const f = d.docs['feed/hackathons'] = d.docs['feed/hackathons'] || {}; if (f.at === C.today()) return false; f.at = C.today(); }, { must: true }); return { ok: true }; }
+    const r = await sync(false, true); return q.get('list') === 'hackathons' ? { known: C.known(r.state.docs) } : { text: C.brief(r.state.docs, home) };
   }
   const s = await session(req); if (!s) throw err(401, 'login');
   if (path === 'state') { const c = await S.latest(S.STATE); if (!c) throw err(409, 'nosetup'); return +u.searchParams.get('v') === c.data.v ? { v: c.data.v } : { v: c.data.v, docs: c.data.docs }; }
