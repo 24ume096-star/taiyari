@@ -13,7 +13,7 @@ const LOCAL = process.env.TAIYARI_LOCAL === '1' && !process.env.VERCEL;
 const cookie = req => (String(req.headers.cookie || '').match(/(?:^|;\s*)ty=([^;]+)/) || [])[1];
 const sign = (key, exp) => `${exp}.${crypto.createHmac('sha256', key).update('taiyari.' + exp).digest('hex')}`;
 const claimed = s => !!(s && s.data.owner && s.data.owner.setup === CFG.SETUP);
-async function secret() { return S.mem[S.SECRET] || S.latest(S.SECRET); }
+async function secret() { const m = S.mem[S.SECRET]; return claimed(m) ? m : S.latest(S.SECRET); }
 async function session(req) {
   if (LOCAL) { if (!await S.latest(S.STATE)) await S.write(S.STATE, { v: 1, at: new Date().toISOString(), docs: SEED }); return (await S.latest(S.SECRET)) || S.write(S.SECRET, { keys: {} }); }
   const c = cookie(req); if (!c) return null; const s = await secret(); if (!claimed(s)) return null; const exp = +c.split('.')[0]; return exp > Date.now() && same(c, sign(s.data.session, exp)) ? s : null; }
