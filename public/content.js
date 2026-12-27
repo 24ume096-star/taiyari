@@ -28,7 +28,7 @@ const PATTERNS = {
   seg: { n: 'Segment tree and BIT', sig: 'Range queries mixed with updates.', do: 'Fenwick tree for sums, merge sort for counting inversions.', trap: 'Fenwick indexes start at 1.', up: 'Rare in campus rounds. Learn one template and stop.' }
 };
 const PORDER = Object.keys(PATTERNS);
-const CSN = { oop: 'OOP and language', db: 'DBMS and SQL', os: 'Operating systems', cn: 'Computer networks', lld: 'Low-level design', hld: 'System design', apt: 'Aptitude', int: 'Interview rounds' };
+const CSN = { oop: 'OOP and language', db: 'DBMS and SQL', os: 'Operating systems', cn: 'Computer networks', dev: 'Git, Docker, cloud', lld: 'Low-level design', hld: 'System design', apt: 'Aptitude', int: 'Interview rounds' };
 const ROUNDS = { 1: ['Round 1', 'The core of every pattern'], 2: ['Round 2', 'Depth: mediums, mixed daily'], 3: ['Round 3', 'Company questions and hards'] };
 const DIFF = { E: 'Easy', M: 'Medium', H: 'Hard' };
 const METHOD = [
@@ -39,3 +39,5 @@ const METHOD = [
   ['After', 'Mark it honestly. Hint and "nahi hua" questions come back on their own.']
 ];
 const READY = ['Live link opens on a phone', 'README with setup steps', '60-second demo video', 'One resume line with a real number', 'Can explain the hardest bug'];
+/* Full playlists for the CS tab. */
+const CSL = [["PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y", "DBMS", "Gate Smashers"], ["PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p", "Operating systems", "Gate Smashers"], ["PLxCzCOWd7aiGFBD2-2joCpWOLUrDLvVV_", "Computer networks", "Gate Smashers"], ["PLDzeHZWIZsTpukecmA2p5rhHM14bl2dHU", "DBMS, interview ke liye", "CodeHelp, Love Babbar"], ["PLDzeHZWIZsTr3nwuTegHLa2qlI81QweYG", "Operating systems, interview ke liye", "CodeHelp, Love Babbar"], ["PL9gnSGHSqcno1G3XjUbwzXHL8_EttOuKk", "OOP", "Kunal Kushwaha"], ["PL6W8uoQQ2c61X_9e6Net0WdYZidm7zooW", "Low-level design", "Concept && Coding"], ["PLMCXHnjXnTnvo6alSjVkgxV-VH6EPyvoX", "System design", "Gaurav Sen"], ["PLpyc33gOcbVA4qXMoQ5vmhefTruk5t9lt", "Aptitude", "CareerRide"]];

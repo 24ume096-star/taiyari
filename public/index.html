@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taiyari placement agent</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Roz ke DSA sawaal, revision, CS topic aur placement ka plan.">
+<meta name="description" content="Striver sheet, revision, AI roadmap, CS topics aur placement ka plan.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -20,7 +20,7 @@
 --paper:light-dark(#fff,#171922);--wall:light-dark(#cf1f2a,#5f0d14);--bind:light-dark(#1c2c8f,#33439f);--under:light-dark(#e3e6f3,#252a3d);
 --ink:light-dark(#14162b,#eceefa);--dim:light-dark(#555a77,#a8adc8);--blue:light-dark(#1d2f9c,#aab8ff);--red:light-dark(#c2131e,#ff7f7b);
 --line:light-dark(#ccd1e6,#363c57);--tint:light-dark(#eef0fb,#222638);--sun:light-dark(#ffd23d,#d9a915);--fill:light-dark(#1d2f9c,#4c61d6);
---c1:light-dark(#2b47c9,#6b83f2);--c2:light-dark(#0f8f7e,#1aa58f);--c3:light-dark(#e0a100,#bb8300);--c4:light-dark(#8a4fc9,#b07af0);--c5:light-dark(#d3202b,#e6484f);
+--c1:light-dark(#2b47c9,#6b83f2);--c2:light-dark(#0f8f7e,#1aa58f);--c3:light-dark(#e0a100,#bb8300);--c4:light-dark(#8a4fc9,#b07af0);--c5:light-dark(#d3202b,#e6484f);--c6:light-dark(#0b98c9,#1870a1);
 --num:Khand,'Khand fallback','Arial Narrow',sans-serif;--txt:Hind,'Noto Sans Devanagari',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -47,7 +47,8 @@ nav{position:fixed;inset:auto 0 0;z-index:20;background:var(--paper);border-top:
 nav button{flex:1 1 auto;border:0;background:none;min-height:62px;padding:7px 3px 6px;font:600 14px/1 var(--num);color:var(--dim);display:grid;justify-items:center;gap:4px;cursor:pointer;letter-spacing:.01em}
 nav button[aria-current=page]{color:var(--red);box-shadow:inset 0 4px 0 var(--red)}svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .save{background:var(--sun);color:#14162b;font-weight:600;font-size:15px}.save .in{padding-block:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.save .btn{color:#14162b;border-color:#14162b;min-height:36px;padding:4px 12px}
-@media(min-width:900px){body{padding-bottom:0}nav{position:static;background:none;border:0;gap:4px;margin-left:24px;padding:0}nav button{flex:none;color:#fff;min-height:44px;padding:0 14px;font-size:19px;display:flex;align-items:center;border-radius:6px}nav button svg{display:none}nav button[aria-current=page]{color:#fff;box-shadow:inset 0 -4px 0 var(--sun);border-radius:0}}
+@media(max-width:899px){nav [data-t=hack]{display:none}nav button{min-width:40px}nav .in-hack{color:var(--red);box-shadow:inset 0 4px 0 var(--red)}}
+@media(min-width:900px){body{padding-bottom:0}nav{position:static;background:none;border:0;gap:4px;margin-left:24px;padding:0}nav button{flex:none;color:#fff;min-height:44px;padding:0 11px;font-size:19px;display:flex;align-items:center;border-radius:6px}nav button svg{display:none}.duo{display:none!important}nav button[aria-current=page]{color:#fff;box-shadow:inset 0 -4px 0 var(--sun);border-radius:0}}
 </style>
 <header class="top"><div class="in"><span class="brand">Taiyari</span><nav id="nav" aria-label="Sections"></nav><button class="lv" id="lv" data-a="live" hidden><i></i><span></span></button><button class="gear" data-a="settings" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></div></header>
 <div class="save" id="banner" role="status" hidden></div>
@@ -112,7 +113,7 @@ nav button[aria-current=page]{color:var(--red);box-shadow:inset 0 4px 0 var(--re
 <section class="view" id="v-plan" aria-label="Plan" hidden><div class="band"><div class="in"><h1 id="planH">7 mahine</h1><p id="planP"></p></div></div><div class="in" id="planB"></div></section>
 
 <style>
-.pace{position:relative}.pace svg{display:block;width:100%;height:220px;touch-action:pan-y}.pace text{font:500 13px var(--txt);fill:var(--dim)}.pace .lab{font-weight:600;fill:var(--ink)}
+.pace{position:relative}.pace svg{display:block;width:100%;height:220px;touch-action:pan-y}.pace text{font:500 13px var(--txt);fill:var(--dim)}.pace .lab{font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
 .tipb{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:6px;padding:6px 10px;font-size:14px;line-height:1.35;white-space:nowrap;z-index:3}
 .step{display:grid;grid-template-columns:42px minmax(0,1fr) 34px;gap:10px;align-items:center;min-height:34px;font-size:15px}.step div{height:18px;background:var(--tint);border-radius:2px}.step i{display:block;height:100%;background:var(--c1);border-radius:0 4px 4px 0}.step b{font:700 20px/1 var(--num);text-align:right}
 .pt{width:100%;border:0;border-top:1.5px solid var(--line);background:none;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:10px 0 12px;cursor:pointer;min-height:56px}.pt .nm{font-weight:600;font-size:17px;line-height:1.25}.pt .ct{font:700 21px/1.1 var(--num);color:var(--blue);font-variant-numeric:tabular-nums}.pt .bar{grid-column:1/-1;height:8px;background:var(--tint);border-radius:4px;overflow:hidden;margin-top:3px}.pt .bar i{display:block;height:100%;background:var(--fill);border-radius:4px}
@@ -122,14 +123,29 @@ nav button[aria-current=page]{color:var(--red);box-shadow:inset 0 4px 0 var(--re
 <section class="view" id="v-dsa" aria-label="DSA" hidden><div class="band"><div class="in"><h1 id="dsaH"></h1><p id="dsaP"></p><div class="chips" id="dsaSeg" role="group" aria-label="Kya dekhna hai"></div></div></div><div class="in" id="dsaB"></div></section>
 
 <style>
+.gh{padding:16px 0 6px;color:var(--red);font-size:20px}.qs+.gh{padding-top:20px}.q.sub{margin-left:18px;border-left:3px solid var(--sun);padding-left:8px}.q.dn .tl{color:var(--dim);text-decoration:line-through}
+.tl{border:0;background:none;padding:0;text-align:left;font-weight:600;font-size:17px;line-height:1.3;cursor:pointer;min-height:28px}
+.split{display:grid;gap:0 44px}.pd{border-top:1.5px solid var(--line)}.pd>button{width:100%;border:0;background:none;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) 24px;gap:12px;align-items:center;padding:8px 0;min-height:60px;cursor:pointer}.pd .dt{font:700 26px/.95 var(--num);color:var(--blue);text-align:center}.pd .dt small{display:block;font:600 14px/1.2 var(--num);color:var(--dim)}.pd b{display:block;line-height:1.25}.pd small{font-size:14px;color:var(--dim);line-height:1.3}.pd.now{background:color-mix(in srgb,var(--sun) 22%,var(--paper));margin-inline:-8px;padding-inline:8px}
+.pd ul{padding:0 0 12px 22px}.pd li{position:relative;display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:5px 0 5px 34px;font-size:15px;line-height:1.35}.pd li a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px}.pd li span{flex:none;font-size:14px;color:var(--dim)}.pd li .E{color:var(--blue)}.pd li .H{color:var(--red)}.pd li::before,.dotk{content:"";width:11px;height:11px;border-radius:50%;border:2.5px solid var(--blue);box-sizing:border-box}.pd li::before{position:absolute;left:11px;top:10px}.pd li.st::before,.dotk.st{background:var(--fill);border-color:var(--fill)}.pd li.dn a{color:var(--dim);text-decoration:line-through}.dotk{display:inline-block;margin-right:7px;vertical-align:-1px}.x:disabled{opacity:.3;cursor:default}
+.pt .meta{grid-column:1/-1;margin:0}.vl li+li{border-top:1.5px solid var(--line)}.vl a{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center;min-height:48px;padding:7px 0;color:var(--ink);font-weight:500;line-height:1.3;text-decoration-color:var(--line);text-underline-offset:3px}.vl svg{color:var(--red);fill:currentColor;width:20px;height:20px}.vl small{display:block;font-size:14px;color:var(--dim);font-weight:400}
+.lk li{border-top:1.5px solid var(--line)}.lk a{display:flex;align-items:center;min-height:46px;padding:6px 0;line-height:1.3}.rl a{text-underline-offset:3px}.ql{list-style:decimal;padding-left:22px;display:grid;gap:5px;font-size:15px}.tp details p{margin-top:8px}.tp details .vl{margin-top:6px}.abt{padding-top:10px;display:grid;gap:4px}
+.rd1 label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;padding:8px 0;font-weight:400;font-size:16px;line-height:1.4;cursor:pointer}
+.side>header{align-items:center}
+@media(max-width:899px){.tf>:last-child{order:-1}.tf>:first-child{padding-top:20px}}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"main side"}.split .main{grid-area:main}.split .side{grid-area:side;position:sticky;top:0;align-self:start;max-height:100dvh;overflow-y:auto;scrollbar-width:thin;padding-inline:8px}}
+</style>
+<section class="view" id="v-cs" aria-label="CS fundamentals" hidden><div class="band"><div class="in"><h1 id="csH"></h1><p id="csP"></p></div></div><div class="in" id="csB"></div></section>
+<section class="view" id="v-ai" aria-label="AI" hidden><div class="band"><div class="in"><h1 id="aiH"></h1><p id="aiP"></p><div class="chips" id="aiSeg" role="group" aria-label="Kya dekhna hai"></div></div></div><div class="in" id="aiB"></div></section>
+
+<style>
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{font:600 16px/1.2 var(--num);text-align:right;color:var(--dim);padding:6px 0 6px 10px}td{border-top:1.5px solid var(--line);padding:10px 0 10px 10px;text-align:right}th:first-child,td:first-child{text-align:left;padding-left:0;font-weight:600}tr.me td{background:color-mix(in srgb,var(--sun) 30%,var(--paper))}tr.me td:first-child{padding-left:8px}tr.me td:last-child{padding-right:8px}
 .co{border-top:1.5px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:center}.co.on{background:color-mix(in srgb,var(--sun) 22%,var(--paper));margin-inline:-8px;padding-inline:8px}.co .qb strong{font-size:18px}.star{width:44px;height:52px;border:0;background:none;cursor:pointer;color:var(--blue);display:grid;place-items:center}.star[aria-pressed=true] svg{fill:var(--fill);stroke:var(--fill)}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}.kv dt{color:var(--dim)}.kv dd{margin:0}
 .hk{border-top:1.5px solid var(--line);display:grid;grid-template-columns:58px minmax(0,1fr) 44px;gap:0 14px;align-items:start;padding-block:12px}.hk .dt{font:700 30px/.95 var(--num);color:var(--red);text-align:center;padding-top:3px}.hk .dt small{display:block;font:600 14px/1.2 var(--num);color:var(--dim)}.hk .qx{padding:10px 0 4px}.hk h3{line-height:1.12}.vd{display:inline-block;font-weight:600}.vd.go{color:var(--blue)}.vd.skip{color:var(--red)}
 .pill{display:inline-block;border-radius:4px;background:var(--sun);color:#14162b;font-weight:600;font-size:14px;padding:1px 8px;vertical-align:2px}
 </style>
-<section class="view" id="v-comp" aria-label="Companies" hidden><div class="band"><div class="in"><h1>Companies</h1><p id="compP"></p></div></div><div class="in" id="compB"></div></section>
-<section class="view" id="v-hack" aria-label="Hackathons" hidden><div class="band"><div class="in"><h1>Hackathons</h1><p id="hackP"></p></div></div><div class="in" id="hackB"></div></section>
+<section class="view" id="v-comp" aria-label="Companies" hidden><div class="band"><div class="in"><h1>Companies</h1><p id="compP"></p><div class="chips duo" role="group" aria-label="Companies ya hackathons"></div></div></div><div class="in" id="compB"></div></section>
+<section class="view" id="v-hack" aria-label="Hackathons" hidden><div class="band"><div class="in"><h1>Hackathons</h1><p id="hackP"></p><div class="chips duo" role="group" aria-label="Companies ya hackathons"></div></div></div><div class="in" id="hackB"></div></section>
 
 <style>
 .chat{max-width:760px;padding-block:14px 90px;display:grid;gap:14px}.msg{max-width:92%;overflow-wrap:anywhere}.msg.u{justify-self:end;background:var(--fill);color:#fff;padding:9px 14px;border-radius:12px 12px 3px 12px;white-space:pre-wrap}.msg.a{justify-self:start;display:grid;gap:9px}.msg ul,.msg ol{padding-left:22px;list-style:disc;display:grid;gap:4px}.msg ol{list-style:decimal}.msg pre{overflow-x:auto;background:var(--tint);padding:12px;border-radius:6px;font-size:14px;margin:0}.msg code{font-size:.92em}
