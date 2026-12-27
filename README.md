@@ -1,6 +1,6 @@
 # Taiyari
 
-Personal placement app: Striver's A2Z sheet with LeetCode matches, a day-wise planner, revision, an AI roadmap with papers and projects, CS topics, hackathons and an agent.
+Personal placement app: Striver's A2Z sheet with LeetCode matches, a day-wise planner, revision, an AI roadmap with papers and projects, CS topics, a job application tracker with interview drills, hackathons and an agent.
 
 - `public/` is the site. `shim.js` connects it to the server; `app.js` is the screens; `engine.js` is the planner.
 - `api/index.js` is the server. `lib/store.js` saves everything in one private file in Vercel Blob. `lib/core.js` reads LeetCode and Devpost and writes the morning reminder.

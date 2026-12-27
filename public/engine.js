@@ -161,7 +161,7 @@
   const aiToday = (s, ai, d) => topicToday(s, ai, s.ai, d), aiWhen = (s, ai, d) => topicWhen(s, ai, s.ai, d);
   /* Theory (maths, ML, deep learning, transformers, LLMs) and building (GenAI apps, agents, infra, research) run side by side,
      so agents do not wait until all the theory is over. 'gen' or 'theory' puts that half first. */
-  const BUILD = { gen: 1, ag: 1, infra: 1, res: 1 };
+  const BUILD = { be: 1, gen: 1, ag: 1, infra: 1, res: 1 };
   function aiOrder(list, mode) {
     const b = list.filter(x => BUILD[x.m]), t = list.filter(x => !BUILD[x.m]); if (mode === 'gen') return b.concat(t); if (mode === 'theory') return t.concat(b);
     const out = []; let i = 0, j = 0; while (i < t.length || j < b.length) out.push(j >= b.length || (i < t.length && (i + 1) / t.length <= (j + 1) / b.length) ? t[i++] : b[j++]); return out;
@@ -173,9 +173,9 @@
   /* A fourth item limits a block to some weekdays (1 = Monday). */
   const BLOCKS = {
     class: [['06:30', 'dsa', 60], ['18:00', 'cs', 30], ['18:40', 'ai', 50], ['19:40', 'dsa', 60], ['20:50', 'rev', 20], ['21:20', 'startup', 75, '135'], ['21:20', 'proj', 75, '24']],
-    break: [['08:00', 'dsa', 120], ['10:15', 'cs', 50], ['11:15', 'ai', 90], ['14:30', 'rev', 30], ['15:15', 'startup', 90], ['17:00', 'proj', 75], ['20:30', 'dsa', 60]],
-    sat: [['09:00', 'dsa', 120], ['11:20', 'cs', 35], ['12:05', 'ai', 50], ['14:30', 'rev', 30], ['15:15', 'startup', 110], ['17:30', 'proj', 120], ['21:00', 'dsa', 50]],
-    sun: [['08:00', 'contest', 90], ['10:00', 'paper', 60], ['11:15', 'rev', 40], ['12:15', 'viva', 30], ['15:00', 'startup', 110], ['17:15', 'proj', 90], ['19:30', 'dsa', 50]],
+    break: [['08:00', 'dsa', 120], ['10:15', 'cs', 45], ['11:15', 'ai', 90], ['14:30', 'rev', 30], ['15:15', 'proj', 105], ['17:15', 'startup', 60], ['20:30', 'dsa', 30]],
+    sat: [['09:00', 'dsa', 120], ['11:20', 'cs', 35], ['12:05', 'ai', 50], ['14:30', 'rev', 30], ['15:10', 'proj', 100], ['17:00', 'job', 45], ['18:00', 'startup', 60], ['20:30', 'dsa', 40]],
+    sun: [['08:00', 'contest', 90], ['10:00', 'paper', 60], ['11:15', 'rev', 40], ['12:15', 'viva', 30], ['17:00', 'startup', 60], ['18:15', 'dsa', 50]],
     exam: [['20:30', 'dsa', 35], ['21:15', 'rev', 10]],
     busy: [['21:30', 'dsa', 35], ['22:15', 'rev', 10]],
     off: []
@@ -215,7 +215,7 @@
     return phases(p).map(ph => {
       const t = {}; let d = 0;
       for (let n = num(ph.from); n <= num(ph.to); n++) {
-        d++; for (const b of blocks(p, days, str(n))) { const k = b.k === 'contest' ? 'dsa' : b.k === 'viva' ? 'cs' : b.k === 'paper' ? 'ai' : b.k; t[k] = (t[k] || 0) + b.m; }
+        d++; for (const b of blocks(p, days, str(n))) { const k = b.k === 'contest' ? 'dsa' : b.k === 'viva' || b.k === 'job' ? 'cs' : b.k === 'paper' ? 'ai' : b.k; t[k] = (t[k] || 0) + b.m; }
       }
       const w = d / 7, o = {}; for (const k of ['dsa', 'rev', 'cs', 'ai', 'proj', 'startup']) o[k] = Math.round((t[k] || 0) / 60 / w * 10) / 10;
       return { n: ph.n, from: ph.from, to: ph.to, h: o, total: Math.round(Object.values(o).reduce((a, b) => a + b, 0)) };

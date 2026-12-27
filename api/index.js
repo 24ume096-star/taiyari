@@ -20,7 +20,7 @@ async function session(req) {
 function login(req, res, s) { const exp = Date.now() + DAYS * 864e5, tls = String(req.headers['x-forwarded-proto'] || '').startsWith('https'); res.setHeader('set-cookie', `ty=${sign(s.data.session, exp)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${DAYS * 86400}${tls ? '; Secure' : ''}`); }
 async function body(req) { if (req.body !== undefined && req.body !== null) return typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body; const c = []; for await (const x of req) c.push(x); return JSON.parse(Buffer.concat(c).toString() || '{}'); }
 
-const NAMES = new Set(['profile', 'solves', 'days', 'cs', 'tasks', 'companies', 'hacks', 'projects', 'notes', 'chat', 'live', 'study']);
+const NAMES = new Set(['profile', 'solves', 'days', 'cs', 'tasks', 'companies', 'hacks', 'projects', 'notes', 'chat', 'live', 'study', 'job']);
 async function sync(force, must) {
   const cur = (await S.latest(S.STATE)) || (() => { throw err(409, 'nosetup'); })(), at = Date.parse(((cur.data.docs || {}).live || {}).at || 0);
   if (!force && Date.now() - at < 3e5) return { state: cur.data, n: 0 };
