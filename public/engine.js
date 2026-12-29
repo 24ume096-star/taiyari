@@ -216,7 +216,7 @@
     return phases(p).map(ph => {
       const t = {}; let d = 0;
       for (let n = num(ph.from); n <= num(ph.to); n++) {
-        d++; for (const b of blocks(p, days, str(n))) { const k = b.k === 'contest' ? 'dsa' : b.k === 'viva' || b.k === 'job' ? 'cs' : b.k === 'paper' ? 'ai' : b.k; t[k] = (t[k] || 0) + b.m; }
+        d++; for (const b of blocks(p, days, str(n))) { const k = b.k === 'contest' ? 'dsa' : b.k === 'viva' || b.k === 'job' || b.k === 'sd' ? 'cs' : b.k === 'paper' ? 'ai' : b.k; t[k] = (t[k] || 0) + b.m; }
       }
       const w = d / 7, o = {}; for (const k of ['dsa', 'rev', 'cs', 'ai', 'proj', 'startup']) o[k] = Math.round((t[k] || 0) / 60 / w * 10) / 10;
       return { n: ph.n, from: ph.from, to: ph.to, h: o, total: Math.round(Object.values(o).reduce((a, b) => a + b, 0)) };
