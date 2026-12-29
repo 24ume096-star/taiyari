@@ -174,16 +174,17 @@
   const BLOCKS = {
     class: [['06:30', 'dsa', 60], ['18:00', 'cs', 30], ['18:40', 'ai', 50], ['19:40', 'dsa', 60], ['20:50', 'rev', 20], ['21:20', 'startup', 75, '135'], ['21:20', 'proj', 75, '24']],
     break: [['08:00', 'dsa', 120], ['10:15', 'cs', 45], ['11:15', 'ai', 90], ['14:30', 'rev', 30], ['15:15', 'proj', 105], ['17:15', 'startup', 60], ['20:30', 'dsa', 30]],
-    sat: [['09:00', 'dsa', 120], ['11:20', 'cs', 35], ['12:05', 'ai', 50], ['14:30', 'rev', 30], ['15:10', 'proj', 100], ['17:00', 'job', 45], ['18:00', 'startup', 60], ['20:30', 'dsa', 40]],
-    sun: [['08:00', 'contest', 90], ['10:00', 'paper', 60], ['11:15', 'rev', 40], ['12:15', 'viva', 30], ['17:00', 'startup', 60], ['18:15', 'dsa', 50]],
+    sat: [['09:00', 'dsa', 120], ['11:20', 'cs', 35], ['12:05', 'sd', 45], ['12:05', 'ai', 50], ['14:30', 'rev', 30], ['15:10', 'proj', 100], ['17:00', 'job', 45], ['18:00', 'startup', 60], ['20:30', 'dsa', 40]],
+    sun: [['08:00', 'contest', 90], ['10:00', 'paper', 60], ['11:15', 'rev', 40], ['12:15', 'viva', 30], ['13:00', 'sd', 45], ['17:00', 'startup', 60], ['18:15', 'dsa', 50]],
     exam: [['20:30', 'dsa', 35], ['21:15', 'rev', 10]],
     busy: [['21:30', 'dsa', 35], ['22:15', 'rev', 10]],
     off: []
   };
-  /* A time table saved before the AI track existed gets the AI block added. Minutes set to 0 there keep it away. */
+  /* A time table saved before the AI track (or the weekend system design case) existed gets that block added. Minutes set to 0 there keep it away. */
   function source(p, type) {
-    const own = p.blocks && p.blocks[type], k = type === 'sun' ? 'paper' : 'ai'; if (!own) return BLOCKS[type];
-    const add = BLOCKS[type].find(b => b[1] === k); return !add || own.some(b => b[1] === k) ? own : own.concat([add]).sort((a, b) => a[0] < b[0] ? -1 : 1);
+    const own = p.blocks && p.blocks[type]; if (!own) return BLOCKS[type];
+    const miss = BLOCKS[type].filter(b => (b[1] === (type === 'sun' ? 'paper' : 'ai') || b[1] === 'sd') && !own.some(x => x[1] === b[1]));
+    return miss.length ? own.concat(miss).sort((a, b) => a[0] < b[0] ? -1 : 1) : own;
   }
   const hm = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
   const mh = n => String(Math.floor(n / 60) % 24).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
