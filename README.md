@@ -5,6 +5,7 @@ Personal placement app: Striver's A2Z sheet with LeetCode matches, a day-wise pl
 - `public/` is the site. `shim.js` connects it to the server; `app.js` is the screens; `engine.js` is the planner.
 - `api/index.js` is the server. `lib/store.js` saves everything in one private file in Vercel Blob. `lib/core.js` reads LeetCode and Devpost and writes the morning reminder.
 - `public/data/` holds the study material: Striver's sheet, LeetCode matches, AI topics, papers, projects and CS topics.
+- `public/data/sd.json` is the System design part of the CS tab: 112 app case studies (requirements, scale, parts, data, trade-offs, a practice question, checked video and blog links) and the best system design playlists. Ticks are saved in `cs.d` and do not change the day plan.
 - Every push to `main` goes live.
 
 ## Apne laptop par chalao
